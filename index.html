@@ -95,6 +95,15 @@ input{width:100%;padding:14px 16px;border:0;border-radius:18px;background:rgba(0
 .opts.v{grid-template-columns:1fr 1fr}.opts.v .opt{min-height:190px;text-align:center;font-size:21px;padding:12px 10px;overflow-wrap:anywhere;hyphens:auto}
 .opts.v .opt:first-child{background:color-mix(in srgb,var(--g1) 62%,var(--bg))}.opts.v .opt:last-child{background:color-mix(in srgb,var(--g2) 45%,var(--bg))}
 .opts .opt.sel{background:var(--gold);color:var(--dark);box-shadow:0 0 0 4px rgba(255,200,113,.3)}
+.opt.shown{border-radius:20px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.opt.shown:active{transform:none}.opt.shown small{display:block;font-size:15px;font-weight:500;margin-top:2px}.opt.shown svg{width:30px;height:30px;flex:none}
+.opts.v .opt.shown{flex-direction:column;justify-content:center}
+.opts .opt.hit{background:#138a50!important;box-shadow:0 0 0 3px #7fe0b0;animation:pop .4s}
+.opts .opt.was{background:rgba(60,190,125,.32)!important;box-shadow:inset 0 0 0 2px #7fe0b0;animation:pop .4s .15s both}
+.opts .opt.bad{background:#c4203b!important;box-shadow:0 0 0 3px #ff9aa8;animation:shake .4s}
+.opt.dim{opacity:.5}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.foot{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));animation:up .35s both}
 .go .opt.sel{animation:pop .3s}
 @keyframes pop{45%{transform:scale(1.06)}}
 .go{animation:out .24s .16s ease-in both}@keyframes out{to{transform:translateX(-60px) rotate(-3deg);opacity:0}}
@@ -132,13 +141,13 @@ const T = {
 hu:{tag:"Mennyire ismered a másikat?",name:"A neved",create:"Új szoba távoli játékhoz",join:"Belépés kóddal",local:"Játék egy telefonon",topics:"Témák a keréken",count:"Kérdés egy körben",start:"Kezdjük",save:"Kész",back:"Vissza",code:"Szobakód",enter:"Belépés",wait:"Várjuk a másikat…",waitTip:"Küldd el neki a linket vagy a kódot. Amint belép, indul a játék.",share:"Link küldése",copied:"Link kimásolva",
 spin:"Megpörgetem",spinT:"Pörgessünk témát!",spinW:n=>`${n} pörget`,spinning:"Na, mi lesz…",go:"Jöhetnek a kérdések",edit:"Témák és kérdésszám",round:n=>`${n}. kör`,
 you:"Rólad szól",guess:n=>`Mit válaszolt ${n}?`,v:"Melyiket választod?",t:"Igaz rád?",tg:n=>`Igaz rá: ${n}?`,vg:"Melyiket választotta?",tr:["Teljesen igaz","Inkább igaz","Inkább nem","Egyáltalán nem"],both:"Mindketten",none:"Egyikünk sem",
-prev:"Előző",waitA:n=>`${n} még válaszol`,waitG:n=>`${n} még tippel`,waitS:(a,b)=>`${a} / ${b} kész`,done:"Megvagy!",gT:"Most tippelj!",gS:(n,c)=>`Ugyanez a ${c} kérdés jön. Találd el, mit válaszolt ${n}!`,gB:"Tippelek",
+prev:"Előző",next:"Következő",fin:"Mutasd az eredményt",mine:"A te tipped",his:n=>`${n} válasza`,both1:n=>`Eltaláltad! ${n} is ezt választotta`,waitA:n=>`${n} még válaszol`,waitG:n=>`${n} még tippel`,waitS:(a,b)=>`${a} / ${b} kész`,done:"Megvagy!",gT:"Most tippelj!",gS:(n,c)=>`Ugyanez a ${c} kérdés jön. Találd el, mit válaszolt ${n}!`,gB:"Tippelek",
 res:"Ennyire ismeritek egymást",hits:"találat",total:"Összesen",win:n=>`${n} nyerte a kört!`,drawn:"Döntetlen!",again:"Új kör",exit:"Kilépés",g:(n,x)=>`${n} tippje: ${x}`,gok:n=>`${n} eltalálta`,
 p1:"1. játékos",p2:"2. játékos",pass:n=>`Add át a telefont: ${n}`,ready:n=>`${n} vagyok, mehet`,passA:"Most te válaszolsz magadról. A másik ne nézze a képernyőt!",passG:"Most te tippelsz. A másik ne súgjon!",nofb:"A távoli játékhoz előbb be kell állítani a Firebase-t. Egy telefonon már most is játszhattok.",noroom:"Nincs ilyen szoba. Ellenőrizd a kódot!",full:"Ebben a szobában már ketten vannak.",err:"Nem sikerült csatlakozni. Ellenőrizd az internetet, majd próbáld újra.",closed:"A szobát bezárták.",off:n=>`${n} most nincs online`,resume:"Folytatás",sure:"Kilépsz? A szoba mindkettőtöknek bezárul.",need:"Írd be a neved!",need2:"Írjátok be mindkét nevet!",load:"Csatlakozás…",empty:"Ezekben a témákban már minden kérdést megválaszoltatok!",emptyTip:"Válasszatok más témát, vagy kezdjétek elölről az összeset.",reset:"Minden kérdés újra jöhet"},
 pl:{tag:"Jak dobrze znasz drugą połówkę?",name:"Twoje imię",create:"Nowy pokój do gry na odległość",join:"Wejdź z kodem",local:"Gra na jednym telefonie",topics:"Tematy na kole",count:"Pytań w rundzie",start:"Zaczynamy",save:"Gotowe",back:"Wstecz",code:"Kod pokoju",enter:"Wejdź",wait:"Czekamy na drugą osobę…",waitTip:"Wyślij jej link albo kod. Gra ruszy, gdy tylko dołączy.",share:"Wyślij link",copied:"Link skopiowany",
 spin:"Kręcę kołem",spinT:"Losujemy temat!",spinW:n=>`Kołem kręci ${n}`,spinning:"Co to będzie…",go:"Dawaj pytania",edit:"Tematy i liczba pytań",round:n=>`Runda ${n}`,
 you:"To o tobie",guess:n=>`Co wybiera ${n}?`,v:"Co wybierasz?",t:"Czy to o tobie?",tg:n=>`Czy to pasuje: ${n}?`,vg:"Co wybiera druga osoba?",tr:["Całkowita prawda","Raczej tak","Raczej nie","Ani trochę"],both:"Oboje",none:"Nikt z nas",
-prev:"Poprzednie",waitA:n=>`${n} jeszcze odpowiada`,waitG:n=>`${n} jeszcze zgaduje`,waitS:(a,b)=>`Gotowe: ${a} z ${b}`,done:"Zrobione!",gT:"Teraz zgaduj!",gS:(n,c)=>`Te same pytania jeszcze raz (${c}). Zgadnij odpowiedzi: ${n}!`,gB:"Zgaduję",
+prev:"Poprzednie",next:"Następne",fin:"Pokaż wynik",mine:"Twój typ",his:n=>`Odpowiedź: ${n}`,both1:n=>`Trafione! ${n} też to wybiera`,waitA:n=>`${n} jeszcze odpowiada`,waitG:n=>`${n} jeszcze zgaduje`,waitS:(a,b)=>`Gotowe: ${a} z ${b}`,done:"Zrobione!",gT:"Teraz zgaduj!",gS:(n,c)=>`Te same pytania jeszcze raz (${c}). Zgadnij odpowiedzi: ${n}!`,gB:"Zgaduję",
 res:"Tak dobrze się znacie",hits:"trafień",total:"Łącznie",win:n=>`Rundę wygrywa ${n}!`,drawn:"Remis!",again:"Nowa runda",exit:"Wyjdź",g:(n,x)=>`${n} zgaduje: ${x}`,gok:n=>`${n} trafia`,
 p1:"Gracz 1",p2:"Gracz 2",pass:n=>`Przekaż telefon: ${n}`,ready:n=>`Tu ${n}, gramy`,passA:"Teraz odpowiadasz o sobie. Druga osoba nie patrzy na ekran!",passG:"Teraz zgadujesz. Druga osoba nie podpowiada!",nofb:"Gra na odległość wymaga najpierw konfiguracji Firebase. Na jednym telefonie możecie grać już teraz.",noroom:"Nie ma takiego pokoju. Sprawdź kod!",full:"W tym pokoju są już dwie osoby.",err:"Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.",closed:"Pokój został zamknięty.",off:n=>`${n} jest teraz offline`,resume:"Kontynuuj",sure:"Wyjść? Pokój zamknie się dla was obojga.",need:"Wpisz swoje imię!",need2:"Wpiszcie oba imiona!",load:"Łączenie…",empty:"W tych tematach nie ma już nowych pytań!",emptyTip:"Wybierzcie inne tematy albo zacznijcie wszystko od nowa.",reset:"Wszystkie pytania od nowa"}};
 const NAMES={travel:["Utazás","Podróże","#1593b5"],food:["Kaja","Jedzenie","#d9571c"],media:["Film és zene","Film i muzyka","#7a40d6"],childhood:["Gyerekkor","Dzieciństwo","#b67a06"],dreams:["Álmok","Marzenia","#345fdb"],hobbies:["Hobbik","Hobby","#1f8f52"],money:["Pénz","Pieniądze","#0b7f76"],whatif:["Mi lenne, ha…","Co by było…","#b92f8f"],romance:["Romantika","Romantyka","#dc3558"],sex:["Szex","Seks","#8d0f36"]};
@@ -159,9 +168,9 @@ const ids=()=>S.d.order.split(",");
 const cell=(k,p,i)=>S.d[k]?.[p]?.[i];
 const cnt=(k,p)=>{let c=0;for(let i=0;i<N();i++)if(cell(k,p,i)!=null)c++;return c};
 const local=()=>S.mode==="local"&&S.screen==="room";
-function holder(){ if(!S.d?.order)return 0;const n=N();return cnt("a",0)<n?0:cnt("a",1)<n||cnt("g",1)<n?1:0 }
+function holder(){ if(!S.d?.order)return 0;if(S.hold!=null)return S.hold;const n=N();return cnt("a",0)<n?0:cnt("a",1)<n||cnt("g",1)<n?1:0 }
 const me=()=>local()?holder():S.me;
-const lang=()=>local()&&S.d?.order&&S.spun===S.d.round&&!allDone()?S.langs[holder()]:S.lang;
+const lang=()=>local()&&S.d?.order&&S.spun===S.d.round&&(S.hold!=null||!allDone())?S.langs[holder()]:S.lang;
 const allDone=()=>["a","g"].every(k=>[0,1].every(p=>cnt(k,p)===N()));
 const t=()=>T[lang()];
 const L=()=>lang()==="hu"?0:1;
@@ -182,12 +191,12 @@ function phase(){
   const d=S.d;if(!d.players[1])return"lobby";
   if(!d.order||S.spun!==d.round)return"wheel";
   const n=N(),p=me(),o=1-p,r=d.round;
-  if(allDone())return"result";
   if(S.mode==="local"&&S.pass)return"pass";
   const at=k=>S.pos[r+k+p]??=cnt(k,p);
   if(at("a")<n)return"a";
   if(S.mode==="online"&&cnt("a",o)<n)return"waitA";
   if(at("g")<n)return S.mode==="online"&&!S.intro[r]&&at("g")===0?"intro":"g";
+  if(allDone())return"result";
   return"waitG";
 }
 
@@ -206,7 +215,7 @@ async function connect(){
 const R=(p="")=>fb.ref(fb.db,"rooms/"+S.code+p);
 const oops=()=>{S.msg=t().err;draw()};
 let stops=[],spinTimer;
-function fresh(){clearTimeout(spinTimer);S.spinning=false;S.pos={};S.spun=S.spinAt=-1;S.rot=0;S.intro={};S.pass=false;S.rs=null;S.busyPick=false}
+function fresh(){clearTimeout(spinTimer);S.spinning=false;S.pos={};S.spun=S.spinAt=-1;S.rot=0;S.intro={};S.pass=false;S.rs=null;S.busyPick=false;S.hold=null}
 function leave(){stops.forEach(f=>f());stops=[];S.d=null;S.mode=null;S.code="";fresh();mem.set("room",null);if(location.hash)history.replaceState(null,"",location.pathname+location.search);S.screen="home"}
 function watch(){
   mem.set("room",S.code);fresh();S.mode="online";S.screen="room";S.msg="";
@@ -272,6 +281,14 @@ function pick(o){
   if(S.busyPick)return;
   const ph=phase();if(ph!=="a"&&ph!=="g")return;
   const p=me(),k=S.d.round+ph+p,i=S.pos[k],round=S.d.round;
+  if(ph==="g"){
+    if(cell("g",p,i)!=null)return;
+    if(S.mode==="local")S.hold=p;
+    const c=S.d.g??={};(c[p]??={})[i]=o;
+    if(S.mode==="online")fb.set(R(`/g/${p}/${i}`),o).catch(oops);
+    if(o===cell("a",1-p,i))party(16);
+    return draw();
+  }
   S.busyPick=true;
   app.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===o));app.querySelector(".card").classList.add("go");
   setTimeout(()=>{
@@ -283,6 +300,13 @@ function pick(o){
     else if(holder()!==p)S.pass=true;
     draw();
   },calm?0:400);
+}
+function nextGuess(){
+  const p=me(),k=S.d.round+"g"+p;
+  if(cell("g",p,S.pos[k])==null)return;
+  S.pos[k]++;
+  if(S.mode==="local"){S.hold=null;if(holder()!==p)S.pass=true}
+  draw();
 }
 const hitsOf=p=>{let c=0;for(let i=0;i<N();i++)if(cell("g",p,i)===cell("a",1-p,i))c++;return c};
 const total=p=>(S.d.tot?.[p]||0)+hitsOf(p);
@@ -325,8 +349,12 @@ room(ph){
   if(ph==="result")return result();
   const i=S.pos[d.round+ph+p],y=q(ids()[i]),sel=cell(ph,p,i),g=ph==="g";
   const title=y.k==="v"?(g?x.vg:x.v):y.k==="t"?`„${esc(y.t)}”`:esc(y.t);
-  return`<div class="stack"><div class="bar"><i style="width:${(i+1)/N()*100}%"></i></div><div class="meta"><span class="soft">${topicName(d.topic)} · ${i+1}/${N()}</span>${i?`<button class="plain" data-act="prev">‹ ${x.prev}</button>`:""}</div></div><div class="card"><p class="role r${p}">${g?(y.k==="t"?x.tg(nm(o)):x.guess(nm(o))):y.k==="t"?x.t:x.you}</p><h2>${title}</h2><div class="opts ${y.k}">${y.o.map((v,k)=>`<button class="opt${sel===k?" sel":""}" data-act="pick" data-v="${k}">${esc(v)}</button>`).join("")}</div></div>${msg()}`;
+  return`<div class="stack"><div class="bar"><i style="width:${(i+1)/N()*100}%"></i></div><div class="meta"><span class="soft">${topicName(d.topic)} · ${i+1}/${N()}</span>${i&&!g?`<button class="plain" data-act="prev">‹ ${x.prev}</button>`:""}</div></div><div class="card"><p class="role r${p}">${g?(y.k==="t"?x.tg(nm(o)):x.guess(nm(o))):y.k==="t"?x.t:x.you}</p><h2>${title}</h2><div class="opts ${y.k}">${y.o.map((v,k)=>{
+    if(!g||sel==null)return`<button class="opt${sel===k?" sel":""}" data-act="pick" data-v="${k}">${esc(v)}</button>`;
+    const real=cell("a",o,i),c=k===real?(sel===real?"hit":"was"):k===sel?"bad":"dim";
+    return`<div class="opt shown ${c}"><span>${esc(v)}${c==="dim"?"":`<small>${c==="hit"?x.both1(nm(o)):c==="was"?x.his(nm(o)):x.mine}</small>`}</span>${c==="dim"?"":c==="bad"?BAD:OK}</div>`}).join("")}</div></div>${msg()}${g&&sel!=null?`<div class="grow"></div><div class="foot"><button class="main" data-act="next">${i+1<N()?x.next:x.fin}</button></div>`:""}`;
 }};
+const BAD='<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M8.5 8.5l9 9m0-9l-9 9" stroke="#c4203b" stroke-width="3" stroke-linecap="round"/></svg>';
 const OK='<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#7fe0b0"/><path d="M7 13.500l4 4 8-8.500" fill="none" stroke="#0d3b28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',NO='<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="rgba(255,255,255,.25)"/><path d="M8.500 8.500l9 9m0-9l-9 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
 function result(){
   const x=t(),n=N(),h=[hitsOf(0),hitsOf(1)],pct=Math.round((h[0]+h[1])/(2*n)*100),nm=k=>esc(pname(k));
@@ -377,6 +405,7 @@ app.addEventListener("click",async e=>{
     case"ready":S.pass=false;break;
     case"intro":S.intro[S.d.round]=true;break;
     case"prev":{const k=S.d.round+phase()+me();S.pos[k]--;break}
+    case"next":return nextGuess();
     case"again":return nextRound();
     case"share":{const url=location.href.split("#")[0]+"#"+S.code;try{if(navigator.share)await navigator.share({title:"Ketten",url});else{await navigator.clipboard.writeText(url);S.msg=t().copied}}catch(x){if(x.name!=="AbortError")S.msg=url}break}
     case"exit":if(S.mode==="online"){if(!confirm(t().sure))return;const r=R();leave();fb.remove(r).catch(()=>{})}else leave();break;
